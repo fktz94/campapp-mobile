@@ -1,56 +1,124 @@
-# Welcome to your Expo app 👋
+# campoapp 🌾
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**campoapp** is a high-performance mobile application built with **React Native (Expo)** and **TypeScript** designed for agricultural management. It allows users to seamlessly track crop rotations, field operations, establishments, and real-time operational logs.
 
-## Get started
+> ⚠️ **Status: Prototype / Internal Testing**  
+> This project is currently an active prototype published under **Internal Testing exclusively on the Google Play Store**. It is developed as part of a specialized solution for my family's business (in collaboration with my brother), working in tandem with a custom-built backend API designed to handle our operational workflows.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## ✨ Key Features
 
-2. Start the app
+- **Dynamic Visualizer Module:** Context-aware filtering and inspection of fields (_lotes_), establishments (_establecimientos_), and crop cycles (_campañas_).
+- **Smart Filtering System:** Interactive dropdown options tailored dynamically to specific operational views.
+- **AI-Powered Chatbot Assistant:** Virtual assistant interface for natural language queries against agricultural records.
+- **SageGreen Design System:** Custom Material 3-inspired component architecture with precise touch responses and theme tokens (`src/constants/theme.ts`).
+- **Offline & Persisted Data:** Powered by `@tanstack/react-query` with persistent async storage mechanisms.
+- **Custom Backend Integration:** Connected directly to a custom API and Google Sheets data synchronization services.
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## 🛠️ Tech Stack & Main Libraries
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **Framework:** React Native `0.85.3` / Expo `~56.0.19` (Expo Router `~56.2.18`)
+- **Package Manager:** `pnpm` (`pnpm@11.7.0`)
+- **Language:** TypeScript `~6.0.3`
+- **State & Queries:** Zustand `^5.0.14`, TanStack React Query `^5.101.0` with Async Storage Persister
+- **Validation & Auth:** Zod `^4.4.3`, `@react-native-google-signin/google-signin` `^16.1.4`
+- **UI Utilities:** Custom Theme, `react-native-reanimated` `4.3.1`, `react-native-keyboard-controller`
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 🚀 Getting Started
 
-When you're ready, run:
+### Prerequisites
+
+1. Node.js (LTS version)
+2. pnpm 11.7.0 (enable via corepack)
+3. An Android Emulator or physical Android device
+
+Enable pnpm:
 
 ```bash
-npm run reset-project
+corepack enable
+corepack prepare pnpm@11.7.0 --activate
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Installation & Setup
 
-### Other setup steps
+1. Clone the repository:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+git clone https://github.com/fktz94/campapp-mobile.git
+cd campaapp-mobile
+```
 
-## Learn more
+2. Install dependencies:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+pnpm install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+3. Configure Environment Variables:
 
-## Join the community
+Create a `.env` file in the root directory:
 
-Join our community of developers creating universal apps.
+```env
+EXPO_PUBLIC_API_URL=your_api_url_here
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+4. Start the development server:
+
+```bash
+pnpm start
+```
+
+5. Run on native platforms:
+
+```bash
+# Run on Android emulator/device
+pnpm android
+
+# Run on iOS simulator (macOS required)
+pnpm ios
+```
+
+---
+
+## 📦 Deployment & Internal Releases
+
+To trigger an automated production build and submit it directly to **Google Play Store Internal Testing** via EAS:
+
+```bash
+pnpm release:android
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+campoapp/
+├── src/
+│   ├── app/                    # Expo Router file-based routing ((app), (auth), _layout.tsx)
+│   ├── components/             # App components (ui, visualizador, Providers.tsx)
+│   ├── constants/              # System constants (authErrors, commonStyles, theme, views)
+│   ├── contexts/               # React contexts (VisualizadorContext.tsx)
+│   ├── hooks/                  # Custom hooks (chat, sheets, visualizador, useAuth, useAuthSync)
+│   ├── lib/                    # Core logic & API layer
+│   │   ├── api/                # API client configuration
+│   │   ├── auth/               # Authentication helpers
+│   │   ├── errors/             # Error handling definitions
+│   │   ├── helpers/            # Shared utility functions
+│   │   ├── services/           # Data services (Google Sheets / API parsers)
+│   │   └── types/              # TypeScript definitions & Zod schemas
+│   └── store/                  # Zustand stores (app.ts)
+├── .env                        # Local environment variables
+└── package.json
+```
+
+---
+
+## 📄 Distribution & Confidentiality
+
+This app is distributed privately via **Google Play Console (Internal Testing)** for authorized testers and internal family business operations. All rights reserved.
