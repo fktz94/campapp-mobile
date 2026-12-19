@@ -1,124 +1,54 @@
-# campoapp 🌾
+# CampoApp Mobile
 
-**campoapp** is a high-performance mobile application built with **React Native (Expo)** and **TypeScript** designed for agricultural management. It allows users to seamlessly track crop rotations, field operations, establishments, and real-time operational logs.
+CampoApp is a React Native app for tracking crop rotations, field operations, and harvest results for a family farming business. It uses Expo Router and TypeScript, and connects to the [CampoApp API](https://github.com/fktz94/campapp-api) for Google Sheets data and AI chat.
 
-> ⚠️ **Status: Prototype / Internal Testing**  
-> This project is currently an active prototype published under **Internal Testing exclusively on the Google Play Store**. It is developed as part of a specialized solution for my family's business (in collaboration with my brother), working in tandem with a custom-built backend API designed to handle our operational workflows.
+The app is currently distributed to internal testers. Public code and screenshots should use sample data only.
 
----
+## Features
 
-## ✨ Key Features
+- Browse fields, establishments, crops, operations, and harvest results.
+- Filter agricultural records by campaign and location.
+- Ask questions about farm records through a streamed chat assistant.
+- Persist query results for use when the network is unavailable.
 
-- **Dynamic Visualizer Module:** Context-aware filtering and inspection of fields (_lotes_), establishments (_establecimientos_), and crop cycles (_campañas_).
-- **Smart Filtering System:** Interactive dropdown options tailored dynamically to specific operational views.
-- **AI-Powered Chatbot Assistant:** Virtual assistant interface for natural language queries against agricultural records.
-- **SageGreen Design System:** Custom Material 3-inspired component architecture with precise touch responses and theme tokens (`src/constants/theme.ts`).
-- **Offline & Persisted Data:** Powered by `@tanstack/react-query` with persistent async storage mechanisms.
-- **Custom Backend Integration:** Connected directly to a custom API and Google Sheets data synchronization services.
+## Requirements
 
----
+- Node.js LTS and pnpm 11.7.0 (Corepack is recommended).
+- Android Studio for Android development or Xcode for iOS development.
+- A configured CampoApp API; see its [setup guide](https://github.com/fktz94/campapp-api#setup).
+- Google OAuth configuration for the native app.
 
-## 🛠️ Tech Stack & Main Libraries
-
-- **Framework:** React Native `0.85.3` / Expo `~56.0.19` (Expo Router `~56.2.18`)
-- **Package Manager:** `pnpm` (`pnpm@11.7.0`)
-- **Language:** TypeScript `~6.0.3`
-- **State & Queries:** Zustand `^5.0.14`, TanStack React Query `^5.101.0` with Async Storage Persister
-- **Validation & Auth:** Zod `^4.4.3`, `@react-native-google-signin/google-signin` `^16.1.4`
-- **UI Utilities:** Custom Theme, `react-native-reanimated` `4.3.1`, `react-native-keyboard-controller`
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-1. Node.js (LTS version)
-2. pnpm 11.7.0 (enable via corepack)
-3. An Android Emulator or physical Android device
-
-Enable pnpm:
-
-```bash
-corepack enable
-corepack prepare pnpm@11.7.0 --activate
-```
-
-### Installation & Setup
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/fktz94/campapp-mobile.git
-cd campaapp-mobile
-```
-
-2. Install dependencies:
+## Setup
 
 ```bash
 pnpm install
+cp .env.example .env
 ```
 
-3. Configure Environment Variables:
+Set `EXPO_PUBLIC_API_URL` to the API address reachable from the device and `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` to the Google OAuth web client ID. For Android emulators, the host computer is usually reachable at `10.0.2.2`; physical devices need the host's network address. These `EXPO_PUBLIC_` values are bundled into the app and must not contain secrets.
 
-Create a `.env` file in the root directory:
-
-```env
-EXPO_PUBLIC_API_URL=your_api_url_here
-```
-
-4. Start the development server:
+Start Expo:
 
 ```bash
 pnpm start
 ```
 
-5. Run on native platforms:
+Run a native development build:
 
 ```bash
-# Run on Android emulator/device
 pnpm android
-
-# Run on iOS simulator (macOS required)
 pnpm ios
 ```
 
----
+Google Sign-In uses native modules, so use a development build with the required native configuration rather than assuming Expo Go will work.
 
-## 📦 Deployment & Internal Releases
+## Project layout
 
-To trigger an automated production build and submit it directly to **Google Play Store Internal Testing** via EAS:
+- `src/app/`: Expo Router screens and route layouts.
+- `src/components/`: reusable UI and visualizer components.
+- `src/hooks/`: authentication, chat, Sheets, and visualizer state.
+- `src/lib/api/` and `src/lib/services/`: API client and data services.
+- `src/lib/helpers/`: parsing and agricultural calculations.
+- `src/store/`: persisted app state.
 
-```bash
-pnpm release:android
-```
-
----
-
-## 📂 Project Structure
-
-```text
-campoapp/
-├── src/
-│   ├── app/                    # Expo Router file-based routing ((app), (auth), _layout.tsx)
-│   ├── components/             # App components (ui, visualizador, Providers.tsx)
-│   ├── constants/              # System constants (authErrors, commonStyles, theme, views)
-│   ├── contexts/               # React contexts (VisualizadorContext.tsx)
-│   ├── hooks/                  # Custom hooks (chat, sheets, visualizador, useAuth, useAuthSync)
-│   ├── lib/                    # Core logic & API layer
-│   │   ├── api/                # API client configuration
-│   │   ├── auth/               # Authentication helpers
-│   │   ├── errors/             # Error handling definitions
-│   │   ├── helpers/            # Shared utility functions
-│   │   ├── services/           # Data services (Google Sheets / API parsers)
-│   │   └── types/              # TypeScript definitions & Zod schemas
-│   └── store/                  # Zustand stores (app.ts)
-├── .env                        # Local environment variables
-└── package.json
-```
-
----
-
-## 📄 Distribution & Confidentiality
-
-This app is distributed privately via **Google Play Console (Internal Testing)** for authorized testers and internal family business operations. All rights reserved.
+The package currently has no automated test or lint scripts. See `package.json` for available commands. Production Android builds use EAS; `pnpm release:android` builds and auto-submits, so it is intended for maintainers with release credentials.
